@@ -1,8 +1,6 @@
 package httppr
 
 import (
-	"net/http"
-
 	"github.com/labstack/echo/v4"
 	envplus "github.com/mtb-pro/server-monitoring/src/pkg/go-plus/env"
 )
