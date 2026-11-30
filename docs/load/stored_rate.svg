@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#0f1419"/>
+<text x="48" y="24" fill="#e7ecf3" font-size="16">ClickHouse stored rate (raw rows / s)</text>
+<text x="8" y="48" fill="#9fb0c3" font-size="11">rps</text>
+<rect x="61.9" y="227.1" width="41.6" height="4.9" fill="#9b7dd4"/>
+<text x="82.7" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">25</text>
+<text x="82.7" y="221.1" fill="#e7ecf3" font-size="11" text-anchor="middle">26.67</text>
+<rect x="131.2" y="222.2" width="41.6" height="9.8" fill="#9b7dd4"/>
+<text x="152.0" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">50</text>
+<text x="152.0" y="216.2" fill="#e7ecf3" font-size="11" text-anchor="middle">53.33</text>
+<rect x="200.5" y="212.7" width="41.6" height="19.3" fill="#9b7dd4"/>
+<text x="221.3" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">100</text>
+<text x="221.3" y="206.7" fill="#e7ecf3" font-size="11" text-anchor="middle">105.53</text>
+<rect x="269.9" y="193.5" width="41.6" height="38.5" fill="#9b7dd4"/>
+<text x="290.7" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">200</text>
+<text x="290.7" y="187.5" fill="#e7ecf3" font-size="11" text-anchor="middle">210.07</text>
+<rect x="339.2" y="138.9" width="41.6" height="93.1" fill="#9b7dd4"/>
+<text x="360.0" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">500</text>
+<text x="360.0" y="132.9" fill="#e7ecf3" font-size="11" text-anchor="middle">507.87</text>
+<rect x="408.5" y="48.0" width="41.6" height="184.0" fill="#9b7dd4"/>
+<text x="429.3" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">1000</text>
+<text x="429.3" y="42.0" fill="#e7ecf3" font-size="11" text-anchor="middle">1003.73</text>
+<rect x="477.9" y="192.4" width="41.6" height="39.6" fill="#9b7dd4"/>
+<text x="498.7" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">2000</text>
+<text x="498.7" y="186.4" fill="#e7ecf3" font-size="11" text-anchor="middle">215.87</text>
+<rect x="547.2" y="175.7" width="41.6" height="56.3" fill="#9b7dd4"/>
+<text x="568.0" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">4000</text>
+<text x="568.0" y="169.7" fill="#e7ecf3" font-size="11" text-anchor="middle">307.2</text>
+<rect x="616.5" y="117.2" width="41.6" height="114.8" fill="#9b7dd4"/>
+<text x="637.3" y="264" fill="#9fb0c3" font-size="12" text-anchor="middle">8000</text>
+<text x="637.3" y="111.2" fill="#e7ecf3" font-size="11" text-anchor="middle">626</text>
+</svg>

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package Monitoring;
+option go_package = "../pbs";
+
+service MonitoringService {
+  rpc IngestMetric(MetricReport) returns (IngestResponse);
+}
+
+message MetricReport {
+  string device_id = 1;
+  string event_id = 2;
+  int64 event_time_ms = 3;
+  uint32 schema_version = 4;
+  float cpu_usage = 5;
+  float memory_usage = 6;
+  float disk_usage = 7;
+  float disk_busy = 8;
+  float network_in = 9;
+  float network_out = 10;
+  float fan_speed = 11;
+}
+
+message IngestResponse {
+  string event_id = 1;
+  bool accepted = 2;
+}

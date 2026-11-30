@@ -1,0 +1,108 @@
+# پورت‌های host عمداً غیراستاندارد تا با سرویس‌های رایج تداخل نگیرد.
+# ایمیج‌ها از docker.arvancloud.ir (Docker Hub از این شبکه timeout می‌دهد).
+name: server-monitoring
+
+services:
+  clickhouse:
+    image: docker.arvancloud.ir/clickhouse/clickhouse-server:24.8
+    container_name: server-monitoring-clickhouse
+    environment:
+      CLICKHOUSE_DB: monitoring
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    ports:
+      - "18123:8123"
+      - "19000:9000"
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - ./scripts/clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - chdata:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8123/ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GO_IMAGE: docker.arvancloud.ir/library/golang:1.26-bookworm
+        RUNTIME_IMAGE: docker.arvancloud.ir/library/debian:bookworm-slim
+    image: server-monitoring-api:local
+    container_name: server-monitoring-api
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    environment:
+      APP_ENV: development
+      HTTP_ADDRESS: 0.0.0.0:8000
+      GRPC_ADDRESS: 0.0.0.0:50051
+      CLICKHOUSE_ADDR: clickhouse:9000
+      CLICKHOUSE_DATABASE: monitoring
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+      STATIC_WEB_DIR: /app/web
+      BATCH_SIZE: "20000"
+      BATCH_FLUSH_MS: "1000"
+    ports:
+      - "18080:8000"
+      - "15051:50051"
+    volumes:
+      - ./web:/app/web:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8000/health || exit 1"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  seed:
+    image: docker.arvancloud.ir/clickhouse/clickhouse-server:24.8
+    container_name: server-monitoring-seed
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    volumes:
+      - ./scripts/seed-one-year.sql:/sql/seed-one-year.sql:ro
+      - ./scripts/clickhouse/seed-year.sh:/sql/seed-year.sh:ro
+    environment:
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+      SEED_DEVICE_ID: device-0001
+    entrypoint: ["/bin/bash", "/sql/seed-year.sh"]
+    restart: "no"
+
+  simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile.simulator
+      args:
+        GO_IMAGE: docker.arvancloud.ir/library/golang:1.26-bookworm
+        RUNTIME_IMAGE: docker.arvancloud.ir/library/debian:bookworm-slim
+    image: server-monitoring-simulator:local
+    container_name: server-monitoring-simulator
+    depends_on:
+      api:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    environment:
+      SIM_DEVICES: "50"
+      SIM_TRANSPORT: http
+      SIM_API_URL: http://api:8000/api/v1/metrics
+      SIM_RATE_SEC: "1"
+      SIM_HISTORY_DAYS: "7"
+      SIM_HISTORY_DEVICES: "5"
+      SIM_CH_URL: http://clickhouse:8123
+      SIM_CH_USER: default
+      SIM_CH_PASSWORD: clickhouse
+    restart: unless-stopped
+
+volumes:
+  chdata:
+    name: server-monitoring-chdata

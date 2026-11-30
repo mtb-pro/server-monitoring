@@ -1,0 +1,18 @@
+date_utc=2026-11-30T06:26:44+00:00
+uname=Linux mtb33-pc 6.8.0-90-generic #91-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 18 14:14:30 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+CPU(s):                               32
+On-line CPU(s) list:                  0-31
+Model name:                           13th Gen Intel(R) Core(TM) i9-13900HX
+Thread(s) per core:                   2
+CPU(s) scaling MHz:                   36%
+CPU max MHz:                          5400.0000
+CPU min MHz:                          800.0000
+NUMA node0 CPU(s):                    0-31
+--- memory ---
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi         9Gi        10Gi       1.0Gi        11Gi        21Gi
+Swap:           30Gi          0B        30Gi
+--- disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5  187G   87G   91G  50% /
+/dev/nvme0n1p5  187G   87G   91G  50% /

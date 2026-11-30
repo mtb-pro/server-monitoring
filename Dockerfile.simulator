@@ -1,0 +1,16 @@
+ARG GO_IMAGE=docker.arvancloud.ir/library/golang:1.26-bookworm
+ARG RUNTIME_IMAGE=docker.arvancloud.ir/library/debian:bookworm-slim
+
+FROM ${GO_IMAGE} AS builder
+ENV GOTOOLCHAIN=auto
+ENV GOPROXY=https://goproxy.io,direct
+ENV GOSUMDB=off
+WORKDIR /app
+COPY src/go.mod src/go.sum ./
+COPY src/pkg/go-plus ./pkg/go-plus
+COPY src/ ./
+RUN go build -o /simulator ./cmd/simulator
+
+FROM ${RUNTIME_IMAGE}
+COPY --from=builder /simulator /simulator
+ENTRYPOINT ["/simulator"]
