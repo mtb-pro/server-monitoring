@@ -7,7 +7,6 @@ ENV GOPROXY=https://goproxy.io,direct
 ENV GOSUMDB=off
 WORKDIR /app
 COPY src/go.mod src/go.sum ./
-COPY src/pkg/go-plus ./pkg/go-plus
 COPY src/ ./
 RUN go build -o /simulator ./cmd/simulator
 
